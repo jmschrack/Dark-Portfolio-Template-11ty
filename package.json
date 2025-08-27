@@ -25,10 +25,11 @@
   "homepage": "https://github.com/11ty/eleventy-base-blog#readme",
   "devDependencies": {
     "@11ty/eleventy": "^2.0.1",
+    "@11ty/eleventy-img": "^6.0.4",
     "@11ty/eleventy-navigation": "^0.1.6",
     "@11ty/eleventy-plugin-rss": "^1.2.0",
     "@11ty/eleventy-plugin-syntaxhighlight": "^3.0.1",
-    "luxon": "^1.21.3",
+    "luxon": "^1.28.1",
     "markdown-it": "^8.4.2",
     "markdown-it-anchor": "^5.2.5"
   }
