@@ -1,4 +1,4 @@
-name: Deploy Eleventy to Pages
+name: Deploy Eleventy site to GitHub Pages
 
 on:
   push:
@@ -12,27 +12,32 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: npm
+          node-version: '20'
+          cache: 'npm'
 
-      # مهم: تثبيت devDependencies
-      - run: npm ci
+      - name: Install deps
+        run: npm ci
 
-      # بنبني الموقع إلى _site
-      - run: npx @11ty/eleventy
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
 
-      # نرفع الأرتيفاكت بتاع _site للنشر
-      - uses: actions/upload-pages-artifact@v3
+      - name: Build Eleventy
+        run: npx @11ty/eleventy
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
@@ -43,5 +48,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
+      - name: Deploy to GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v4
