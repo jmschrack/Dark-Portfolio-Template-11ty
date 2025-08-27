@@ -18,17 +18,12 @@ function deTemplateSrc(src) {
 
 async function imageShortcode(src, alt = "", sizes = "(max-width: 900px) 100vw, 900px") {
   src = deTemplateSrc(src);
-
   if (!alt) {
-    alt = path.basename(src)
-      .replace(/\.(avif|webp|jpe?g|png|gif|svg)$/i, "")
-      .replace(/[-_]+/g, " ");
+    alt = path.basename(src).replace(/\.(avif|webp|jpe?g|png|gif|svg)$/i, "").replace(/[-_]+/g, " ");
   }
-
   if (!Image || /\.svg(\?.*)?$/i.test(src) || /^https?:\/\//i.test(src)) {
     return `<img src="${src}" alt="${alt}" loading="lazy" decoding="async">`;
   }
-
   let fsPath = src;
   if (/^\/(?!\/)/.test(src)) fsPath = "." + src;
 
@@ -48,13 +43,12 @@ async function imageShortcode(src, alt = "", sizes = "(max-width: 900px) 100vw, 
 }
 
 module.exports = function(eleventyConfig) {
-  if (pluginRss) {
-    eleventyConfig.addPlugin(pluginRss);
-  } else {
-    eleventyConfig.addFilter("absoluteUrl", (p, base) => {
-      try { return new URL(p, base).toString(); } catch { return p; }
-    });
-  }
+  // سجّل الفلتر دايمًا كـ fallback
+  eleventyConfig.addFilter("absoluteUrl", (p, base) => {
+    try { return new URL(p, base).toString(); } catch { return p; }
+  });
+  // ولو البلجن متاح فعّله (هيعيد تسجيل نفس الفلاتر—عادي)
+  if (pluginRss) eleventyConfig.addPlugin(pluginRss);
 
   eleventyConfig.addPlugin(eleventyNavigation);
 
