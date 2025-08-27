@@ -60,8 +60,45 @@
       }
 
       {% raw %}
-      /* موبايل: ألغِ الإزاحة */
-      @media only screen and (max-width:600px) { #main { margin-left: 0; } }
+/* موبايل: تحسينات عامة */
+@media only screen and (max-width:600px) {
+  /* ألغِ إزاحة المحتوى لأن السايدبار مختفي فعلاً */
+  #main { margin-left: 0 !important; }
+
+  /* امنع تصادم الهيدر مع شريط الموبايل الثابت (w3-top) */
+  #home { padding-top: 56px !important; }
+
+  /* صغّر العنوان الكبير عشان ما يطلعش برا الشاشة */
+  .w3-jumbo, h1.hero-title {
+    font-size: 36px !important;
+    line-height: 1.15 !important;
+    margin: 8px 0 10px !important;
+    word-break: break-word;
+  }
+
+  /* السطر التعريفي الطويل */
+  #home p, .subtitle, .tagline { 
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    padding: 0 8px !important;
+  }
+
+  /* صورة البورتريه تبقى مرنة */
+  img.profile-img, #home img {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    margin: 12px auto 0 !important;
+  }
+
+  /* شريط التنقّل الصغير: خلي الروابط تاخد عرضها الطبيعي بدل 20% */
+  #myNavbar .w3-bar .w3-bar-item {
+    width: auto !important;
+    display: inline-block !important;
+    padding: 10px 12px !important;
+    font-size: 13px !important;
+  }
+}
       {% endraw %}
     </style>
   </head>

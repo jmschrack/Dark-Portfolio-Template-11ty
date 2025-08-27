@@ -1,15 +1,17 @@
-name: Deploy Eleventy to GitHub Pages
+name: Deploy Eleventy site to GitHub Pages
 
 on:
   push:
-    branches: [ "main" ]   # لو بتدفع على dev غيّرها لـ ["dev"]
+    branches: ["main"]
   workflow_dispatch:
 
+# صلاحيات مطلوبة لـ Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
+# منع تداخل عمليات نشر متزامنة
 concurrency:
   group: "pages"
   cancel-in-progress: true
@@ -18,15 +20,25 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
-      - run: npx @11ty/eleventy
-      - run: touch _site/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
+          node-version: 18
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Build Eleventy
+        run: npx @11ty/eleventy
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
@@ -37,5 +49,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
+      - name: Deploy to GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v4
+
